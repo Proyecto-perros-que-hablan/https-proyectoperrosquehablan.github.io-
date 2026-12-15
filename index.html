@@ -1,0 +1,1909 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Proyecto Perros que Hablan | Protectora de animales en Huelva</title>
+    <meta name="description" content="Asociación Proyecto Perros que Hablan, protección animal en Huelva. Trabajamos por los perros invisibles de las perreras: adopción, acogida y voluntariado. Más amor, menos etiquetas." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Proyecto Perros que Hablan | Protección animal en Huelva" />
+    <meta property="og:description" content="Dales una oportunidad. Adopción, acogida y protección de los perros invisibles de las perreras de Huelva." />
+    <meta property="og:url" content="https://proyecto-perros-que-hablan.github.io/" />
+    <meta property="og:image" content="https://proyecto-perros-que-hablan.github.io/assets/perro-proyecto.jpg" />
+    <link rel="icon" href="assets/icono.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #fdfcfa;
+        --surface: #ffffff;
+        --surface-soft: #f6f1ea;
+        --ink: #2e1d12;
+        --muted: #5c4633;
+        --line: #e3d9cc;
+        --rust: #9c4416;
+        --rust-dark: #83390f;
+        --rust-ink: #ffffff;
+        --yellow: #f2c230;
+        --yellow-soft: #fceec4;
+        --sage-bg: #edf2e6;
+        --sage-ink: #2f4a2a;
+        --badge-ok-bg: #e2efdf;
+        --badge-ok-ink: #2f5d33;
+        --badge-warm-bg: #faebc8;
+        --badge-warm-ink: #7c4a03;
+        --badge-prov-bg: #fceec4;
+        --badge-prov-ink: #6b4503;
+        --placeholder-bg: #f3ece1;
+        --footer-bg: #241407;
+        --footer-ink: #f3e9dc;
+        --footer-muted: #d8c3ab;
+        --focus: #9c4416;
+        --shadow: 0 10px 30px rgba(46, 29, 18, .08);
+        --radius: 18px;
+        --wrap: 1180px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b120b;
+          --surface: #281a10;
+          --surface-soft: #31221566;
+          --ink: #f6eee3;
+          --muted: #d3bba0;
+          --line: #4a3826;
+          --rust: #e79a63;
+          --rust-dark: #83390f;
+          --rust-ink: #241407;
+          --yellow: #f2c230;
+          --yellow-soft: #3a2c12;
+          --sage-bg: #232e1d;
+          --sage-ink: #cfe3c2;
+          --badge-ok-bg: #2c4429;
+          --badge-ok-ink: #cde7c6;
+          --badge-warm-bg: #4a3510;
+          --badge-warm-ink: #f5d9a0;
+          --badge-prov-bg: #3a2c12;
+          --badge-prov-ink: #f5d9a0;
+          --placeholder-bg: #2e2013;
+          --footer-bg: #140b04;
+          --footer-ink: #f3e9dc;
+          --footer-muted: #c9ae90;
+          --focus: #f2c230;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.65;
+      }
+      img { display: block; max-width: 100%; height: auto; }
+      h1, h2, h3 { font-family: "Lora", Georgia, serif; line-height: 1.18; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--rust); }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+      .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+      .section { padding: 84px 0; }
+      .section-head { max-width: 680px; margin-bottom: 40px; }
+      .section-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 700; margin-bottom: 12px; }
+      .section-head p { color: var(--muted); font-size: 1.125rem; }
+      .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+
+      .skip-link {
+        position: absolute; left: 16px; top: -60px; z-index: 200;
+        background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 10px;
+        text-decoration: none; font-weight: 700; transition: top .2s ease;
+      }
+      .skip-link:focus { top: 12px; }
+
+      /* ---------- Cabecera ---------- */
+      .site-header {
+        position: sticky; top: 0; z-index: 100;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        display: flex; align-items: center; gap: 28px;
+        max-width: var(--wrap); margin: 0 auto; padding: 10px 24px;
+      }
+      .brand { flex-shrink: 0; line-height: 0; }
+      .brand img { width: 218px; height: auto; border-radius: 10px; }
+      .main-nav { margin-left: auto; }
+      .main-nav ul { display: flex; align-items: center; gap: 30px; list-style: none; margin: 0; padding: 0; }
+      .main-nav a {
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: 1.02rem;
+        padding: 6px 2px;
+      }
+      .main-nav a:hover { color: var(--rust); text-decoration: underline; text-underline-offset: 5px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        padding: 13px 26px; border-radius: 999px; border: 2px solid transparent;
+        font: inherit; font-weight: 700; font-size: 1.02rem; text-decoration: none;
+        cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease;
+      }
+      .btn svg { flex-shrink: 0; }
+      .btn-primary { background: var(--rust); color: var(--rust-ink); }
+      .btn-primary:hover { background: var(--rust-dark); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-primary:hover { background: #f0b183; color: #241407; } }
+      .btn-yellow { background: var(--yellow); color: #2e1d12; }
+      .btn-yellow:hover { background: #ffd34d; }
+      .btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+      .btn-outline:hover { border-color: var(--rust); color: var(--rust); }
+      .header-cta { padding: 10px 22px; }
+
+      .menu-toggle {
+        display: none; margin-left: auto; align-items: center; justify-content: center;
+        width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink); cursor: pointer;
+      }
+      .menu-toggle .icon-close { display: none; }
+      .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+      .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+      /* Desplegable superpuesto: al abrirse no empuja el contenido ni
+         desplaza el destino de los enlaces de ancla. */
+      .mobile-nav {
+        display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 99;
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        background: var(--surface); box-shadow: var(--shadow);
+        padding: 10px 24px 22px;
+        max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain;
+      }
+      .mobile-nav.open { display: block; }
+      .mobile-nav[hidden] { display: none !important; }
+      @media (min-width: 1021px) { .mobile-nav { display: none !important; } }
+      .mobile-nav ul { list-style: none; margin: 0 0 16px; padding: 0; }
+      .mobile-nav a:not(.btn) {
+        display: block; padding: 13px 6px; color: var(--ink); font-weight: 600;
+        text-decoration: none; border-bottom: 1px solid var(--line); font-size: 1.08rem;
+      }
+      .mobile-nav a:not(.btn):hover { color: var(--rust); }
+      .mobile-nav .btn { width: 100%; margin-top: 6px; }
+
+      /* ---------- Portada ---------- */
+      .hero { padding: 64px 0 72px; overflow: hidden; }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center;
+      }
+      .hero-org {
+        display: inline-flex; align-items: center; gap: 9px;
+        font-weight: 700; color: var(--rust); font-size: 1.02rem; margin-bottom: 16px;
+      }
+      .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4rem); font-weight: 700; margin-bottom: 20px; }
+      .hero h1 em { font-style: italic; color: var(--rust); }
+      .hero-lead { color: var(--muted); font-size: 1.2rem; line-height: 1.6; max-width: 34rem; margin-bottom: 32px; }
+      .hero-lead strong { color: var(--ink); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+      .hero-visual { position: relative; }
+      .hero-arch {
+        background: var(--yellow-soft);
+        border-radius: 999px 999px 28px 28px;
+        padding: 44px 36px 0;
+        display: flex; align-items: flex-end; justify-content: center;
+      }
+      .hero-arch img { width: min(100%, 430px); height: auto; aspect-ratio: 900 / 932; object-fit: contain; }
+      .hero-note {
+        display: flex; align-items: center; gap: 12px; margin-top: 20px;
+        color: var(--muted); font-size: 1rem;
+      }
+      .hero-note svg { flex-shrink: 0; color: var(--rust); }
+
+      /* ---------- Franja Teaming ---------- */
+      .band { background: var(--rust-dark); color: #fff; border-radius: 28px; }
+      .band-inner {
+        display: flex; align-items: center; gap: 36px;
+        padding: 40px 44px;
+      }
+      .band h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 8px; color: #fff; }
+      .band p { color: #ffe9d6; max-width: 46rem; }
+      .band .btn { flex-shrink: 0; }
+
+      /* ---------- El proyecto ---------- */
+      .proyecto-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+      }
+      .proyecto-text h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 18px; }
+      .proyecto-text p { color: var(--muted); margin-bottom: 16px; }
+      .proyecto-text p strong { color: var(--ink); }
+      .proyecto-points { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 12px; }
+      .proyecto-points li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
+      .proyecto-points svg { flex-shrink: 0; margin-top: 4px; color: var(--rust); }
+      .proyecto-photo img {
+        width: 100%; height: 520px; object-fit: cover; object-position: center 30%;
+        border-radius: 28px; box-shadow: var(--shadow);
+      }
+      .proyecto-photo figcaption { color: var(--muted); font-size: .95rem; margin-top: 12px; }
+      figure { margin: 0; }
+
+      /* ---------- Adopciones: híbrido destacados + cuadrícula ---------- */
+      .dogs-section { background: var(--surface-soft); }
+      .visually-hidden {
+        position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+      /* Carrusel de destacados */
+      .featured { margin-bottom: 52px; }
+      .featured-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+      }
+      .featured-head h3 { font-size: 1.45rem; }
+      .featured-head p { color: var(--muted); font-size: .98rem; }
+      .carousel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        overflow: hidden; box-shadow: var(--shadow);
+      }
+      .carousel-viewport { overflow: hidden; }
+      .carousel-track {
+        display: flex; transition: transform .45s ease;
+      }
+      .carousel-slide {
+        min-width: 100%; display: grid; grid-template-columns: 1fr 1.1fr;
+      }
+      .carousel-photo {
+        background: var(--placeholder-bg); min-height: 320px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 12px; padding: 28px; text-align: center;
+      }
+      .carousel-photo img { width: 130px; height: auto; aspect-ratio: 900 / 932; object-fit: contain; opacity: .92; }
+      .carousel-photo span {
+        font-size: .92rem; font-weight: 600; color: var(--muted);
+        border: 1.5px dashed var(--muted); border-radius: 999px; padding: 4px 14px;
+      }
+      /* Foto real en el carrusel: las fotos son verticales y de resolución
+         modesta, así que se muestran completas (sin recortar cabezas ni
+         orejas y sin ampliarlas en exceso) sobre un fondo desenfocado
+         tomado de la propia imagen. */
+      .carousel-photo.has-photo {
+        position: relative; overflow: hidden; padding: 0; min-height: 440px;
+        background: var(--placeholder-bg);
+      }
+      .carousel-photo .photo-bg {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; opacity: 1; aspect-ratio: auto;
+        filter: blur(26px) saturate(1.15); transform: scale(1.25);
+      }
+      .carousel-photo .photo-real {
+        position: relative; width: auto; max-width: 100%; height: 440px;
+        max-height: 100%; object-fit: contain; opacity: 1; aspect-ratio: auto;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, .28);
+      }
+      .carousel-body {
+        padding: 36px 38px; display: flex; flex-direction: column; gap: 12px;
+        justify-content: center;
+      }
+      .carousel-kicker {
+        align-self: flex-start; background: var(--yellow); color: #2e1d12;
+        font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+        border-radius: 999px; padding: 4px 12px;
+      }
+      .carousel-body h4 { font-family: "Lora", Georgia, serif; font-size: 2.1rem; line-height: 1.15; margin: 0; }
+      .carousel-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .carousel-desc { color: var(--muted); }
+      .carousel-body .btn { align-self: flex-start; margin-top: 6px; }
+      .carousel-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface);
+      }
+      .carousel-btn {
+        width: 48px; height: 48px; min-width: 48px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+        display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      }
+      .carousel-btn:hover { border-color: var(--rust); color: var(--rust); }
+      .carousel-progress { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+      .carousel-counter { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .carousel-trackbar { width: min(320px, 100%); height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+      .carousel-trackbar-fill { height: 100%; width: 4.35%; border-radius: 999px; background: var(--rust); transition: width .25s ease; }
+      /* Filtros */
+      .dogs-filters {
+        display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: flex-end;
+        margin-bottom: 14px;
+      }
+      .filter-group { display: grid; gap: 8px; }
+      .filter-group > span { font-weight: 700; font-size: .95rem; }
+      .filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
+      .filter-btn {
+        min-height: 44px; padding: 9px 18px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        font: inherit; font-weight: 600; font-size: .98rem;
+      }
+      .filter-btn:hover { border-color: var(--rust); color: var(--rust); }
+      .filter-btn[aria-pressed="true"] { background: var(--rust); border-color: var(--rust); color: var(--rust-ink); }
+      @media (prefers-color-scheme: dark) {
+        .filter-btn[aria-pressed="true"] { color: #241407; }
+      }
+      .dogs-count { color: var(--muted); font-weight: 600; margin-bottom: 20px; }
+      .dogs-empty {
+        background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius);
+        padding: 28px; text-align: center; color: var(--muted);
+      }
+      /* Cuadrícula compacta */
+      .dogs-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        list-style: none; margin: 0; padding: 0;
+      }
+      .dog-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column;
+      }
+      .dog-card[hidden] { display: none !important; }
+      .dog-photo {
+        position: relative; aspect-ratio: 4 / 5; background: var(--placeholder-bg);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+        padding: 14px; text-align: center;
+      }
+      .dog-photo img { width: 64px; height: auto; aspect-ratio: 900 / 932; object-fit: contain; opacity: .9; }
+      .dog-photo span {
+        font-size: .82rem; font-weight: 600; color: var(--muted);
+        border: 1.5px dashed var(--muted); border-radius: 999px; padding: 3px 11px;
+      }
+      /* Foto real en la ficha: llena el marco vertical 4/5; el encuadre
+         fino de cada perro se ajusta con object-position en línea. */
+      .dog-photo.has-photo { padding: 0; overflow: hidden; }
+      .dog-photo img.photo-real {
+        width: 100%; height: 100%; aspect-ratio: auto;
+        object-fit: cover; opacity: 1;
+      }
+      .dog-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+      .dog-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .dog-top h3 { font-size: 1.3rem; }
+      .badge {
+        font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+      }
+      .badge-ok { background: var(--badge-ok-bg); color: var(--badge-ok-ink); }
+      .badge-warm { background: var(--badge-warm-bg); color: var(--badge-warm-ink); }
+      /* Datos de ejemplo aún por confirmar (Princesa): la marca debe
+         verse siempre hasta que se sustituyan por los datos reales. */
+      .badge-prov {
+        align-self: flex-start; background: var(--badge-prov-bg); color: var(--badge-prov-ink);
+        border: 1.5px dashed currentColor; font-size: .76rem; font-weight: 700;
+        border-radius: 999px; padding: 2px 10px;
+      }
+      .dog-sex { color: var(--muted); font-weight: 600; font-size: .95rem; margin-top: -4px; }
+      .dog-desc { color: var(--muted); font-size: .95rem; line-height: 1.55; flex: 1; }
+      .dog-card .btn { margin-top: 6px; width: 100%; padding: 11px 14px; font-size: .97rem; }
+      .dogs-more { margin-top: 28px; text-align: center; }
+      .dogs-more[hidden] { display: none !important; }
+      .dogs-note {
+        margin-top: 36px; text-align: center; color: var(--muted); font-size: 1.08rem;
+      }
+      .dogs-note a { font-weight: 700; }
+
+      /* ---------- Voluntariado ---------- */
+      .vol-section { background: var(--sage-bg); }
+      .vol-grid {
+        display: grid; grid-template-columns: .92fr 1.08fr; gap: 56px; align-items: center;
+      }
+      .vol-photo img {
+        width: 100%; height: 540px; object-fit: cover; object-position: center 25%;
+        border-radius: 28px; box-shadow: var(--shadow);
+      }
+      .vol-text h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 14px; }
+      .vol-text > p { color: var(--sage-ink); margin-bottom: 26px; max-width: 36rem; }
+      @media (prefers-color-scheme: light) { .vol-text > p, .vol-list p { color: #43563d; } }
+      .vol-list { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 22px; }
+      .vol-list li { display: flex; gap: 14px; align-items: flex-start; }
+      .vol-list svg { flex-shrink: 0; margin-top: 5px; color: var(--rust); }
+      @media (prefers-color-scheme: dark) { .vol-list svg { color: var(--yellow); } }
+      .vol-list h3 { font-size: 1.2rem; margin-bottom: 3px; }
+      .vol-list p { color: var(--sage-ink); }
+      @media (prefers-color-scheme: light) { .vol-list p { color: #43563d; } }
+      .vol-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+      .vol-actions .ig-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+
+      /* ---------- Contacto ---------- */
+      .contact-grid {
+        display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start;
+      }
+      .contact-info h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-bottom: 14px; }
+      .contact-info > p { color: var(--muted); margin-bottom: 28px; max-width: 30rem; }
+      .contact-ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+      .contact-ways li { display: flex; gap: 14px; align-items: flex-start; }
+      .contact-ways svg { flex-shrink: 0; margin-top: 4px; color: var(--rust); }
+      .contact-ways h3 { font-size: 1.08rem; font-family: "Source Sans 3", sans-serif; font-weight: 700; margin-bottom: 1px; }
+      .contact-ways p, .contact-ways a { color: var(--muted); }
+      .contact-ways a { font-weight: 600; overflow-wrap: anywhere; }
+
+      .form-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+        box-shadow: var(--shadow); padding: 34px;
+      }
+      .form-card form { display: grid; gap: 16px; }
+      .field { display: grid; gap: 7px; }
+      .field label { font-weight: 700; font-size: .98rem; }
+      .field input, .field select, .field textarea {
+        width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px;
+        background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem;
+      }
+      .field textarea { resize: vertical; min-height: 130px; }
+      .field input:focus, .field select:focus, .field textarea:focus {
+        outline: 3px solid var(--focus); outline-offset: 1px; border-color: transparent;
+      }
+      .privacy-box {
+        background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 18px; display: grid; gap: 10px;
+      }
+      @media (prefers-color-scheme: dark) { .privacy-box { background: #312215; } }
+      .privacy-check { display: flex; gap: 11px; align-items: flex-start; font-weight: 600; }
+      .privacy-check label { cursor: pointer; }
+      .privacy-check input { width: 20px; height: 20px; margin-top: 3px; flex-shrink: 0; accent-color: var(--rust); }
+      .privacy-box p { font-size: .9rem; color: var(--muted); line-height: 1.55; }
+      .form-card .btn { width: 100%; padding: 15px 26px; }
+
+      /* ---------- Privacidad ---------- */
+      .privacy-section { background: var(--surface-soft); }
+      .privacy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+      .privacy-grid h3 { font-size: 1.15rem; margin-bottom: 8px; }
+      .privacy-grid p { color: var(--muted); font-size: .98rem; }
+      .privacy-grid a { overflow-wrap: anywhere; }
+
+      /* ---------- Pie ---------- */
+      .site-footer { background: var(--footer-bg); color: var(--footer-ink); }
+      .footer-grid {
+        display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 44px;
+        padding: 56px 24px 40px; max-width: var(--wrap); margin: 0 auto;
+      }
+      .footer-brand img { width: 240px; height: auto; aspect-ratio: 900 / 291; object-fit: contain; border-radius: 12px; margin-bottom: 16px; }
+      .footer-brand p { color: var(--footer-muted); max-width: 22rem; }
+      .site-footer h3 { font-size: 1.1rem; margin-bottom: 14px; color: var(--yellow); }
+      .site-footer nav ul, .footer-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .site-footer a { color: var(--footer-ink); text-decoration: none; }
+      .site-footer a:hover { color: var(--yellow); text-decoration: underline; text-underline-offset: 4px; }
+      .footer-contact li, .footer-contact a { color: var(--footer-muted); }
+      .footer-contact a { color: var(--footer-ink); overflow-wrap: break-word; }
+      .footer-bottom {
+        border-top: 1px solid #55402a;
+        padding: 20px 24px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .footer-bottom-inner {
+        max-width: var(--wrap); margin: 0 auto; display: flex; flex-wrap: wrap;
+        gap: 10px 28px; align-items: center; justify-content: space-between;
+        font-size: .93rem; color: var(--footer-muted);
+      }
+      .footer-bottom nav { display: flex; gap: 24px; flex-wrap: wrap; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1020px) {
+        html { scroll-padding-top: 88px; }
+        .main-nav { display: none; }
+        .header-cta { display: none; }
+        .menu-toggle { display: inline-flex; }
+        .dogs-grid { grid-template-columns: repeat(2, 1fr); }
+        .privacy-grid { grid-template-columns: 1fr; gap: 22px; }
+      }
+      @media (max-width: 860px) {
+        .section { padding: 58px 0; }
+        .hero { padding: 40px 0 52px; }
+        .carousel-slide { grid-template-columns: 1fr; }
+        .carousel-photo { min-height: 220px; padding: 22px; }
+        .carousel-photo img { width: 96px; }
+        .carousel-photo.has-photo { min-height: 340px; padding: 0; }
+        .carousel-photo .photo-bg { width: 100%; }
+        .carousel-photo .photo-real { width: auto; height: 340px; }
+        .carousel-body { padding: 26px 24px 30px; }
+        .carousel-body .btn { align-self: stretch; width: 100%; }
+        .hero-grid, .proyecto-grid, .vol-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+        .hero-visual { max-width: 420px; margin: 0 auto; width: 100%; }
+        .proyecto-photo img { height: 340px; }
+        .vol-photo img { height: 360px; }
+        .band-inner { flex-direction: column; align-items: flex-start; padding: 32px 26px; }
+        .band .btn { width: 100%; }
+        .footer-grid { grid-template-columns: 1fr; gap: 32px; padding-top: 44px; }
+      }
+      @media (max-width: 600px) {
+        .brand img { width: 168px; }
+        .dogs-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .dog-body { padding: 13px 13px 15px; }
+        .dog-top h3 { font-size: 1.12rem; }
+        .dog-photo img { width: 46px; }
+        .dog-photo span { font-size: .74rem; padding: 2px 8px; }
+        .dog-desc { font-size: .88rem; }
+        .dog-card .btn { font-size: .88rem; padding: 10px 8px; }
+        .dogs-filters { flex-direction: column; align-items: stretch; }
+        .hero-actions .btn { width: 100%; }
+        .form-card { padding: 24px 18px; }
+        .footer-bottom-inner { flex-direction: column; align-items: flex-start; }
+      }
+      @media (max-width: 380px) {
+        .dogs-grid { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        .carousel-track { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio" aria-label="Asociación Proyecto Perros que Hablan — inicio">
+          <img src="assets/logo-horizontal.jpg" alt="Asociación Proyecto Perros que Hablan — Más amor, menos etiquetas" width="900" height="291" />
+        </a>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#proyecto">Conócenos</a></li>
+            <li><a href="#adopciones">Adopta</a></li>
+            <li><a href="#voluntariado">Voluntariado</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn-primary header-cta" href="#adopciones">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+          Adoptar
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú de navegación">
+          <svg class="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" id="menu-movil" aria-label="Navegación móvil" hidden>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#proyecto">Conócenos</a></li>
+          <li><a href="#adopciones">Adopta</a></li>
+          <li><a href="#voluntariado">Voluntariado</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a class="btn btn-primary" href="#adopciones">Adoptar</a>
+      </nav>
+      <noscript>
+        <style>
+          .menu-toggle { display: none !important; }
+          .mobile-nav, .mobile-nav[hidden] { display: block !important; position: static; max-height: none; box-shadow: none; }
+          .carousel-track { flex-direction: column; }
+          .carousel-bar, .dogs-filters { display: none !important; }
+        </style>
+      </noscript>
+    </header>
+
+    <main id="contenido">
+      <!-- Portada -->
+      <section class="hero" id="inicio">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="hero-org">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+              Asociación Proyecto Perros que Hablan · Huelva
+            </p>
+            <h1>Más amor, <em>menos etiquetas</em></h1>
+            <p class="hero-lead">
+              Rescatamos, rehabilitamos y buscamos hogar a perros que necesitan una
+              segunda oportunidad, colaborando con protectoras y con la perrera
+              municipal de Huelva. Nos centramos en los <strong>perros invisibles</strong>:
+              los PPP, los mestizos y todos los que los prejuicios dejan para el final.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#adopciones">Conoce a los perros</a>
+              <a class="btn btn-outline" href="#proyecto">Conócenos</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-arch">
+              <img src="assets/mascota.png" alt="Ilustración de un perro sonriendo con un collar amarillo, mascota de la asociación" width="900" height="932" fetchpriority="high" />
+            </div>
+            <p class="hero-note">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+              Adopción, acogida y voluntariado en el Centro Municipal de Huelva.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teaming -->
+      <div class="wrap" id="donaciones">
+        <section class="band" aria-labelledby="titulo-donaciones">
+          <div class="band-inner">
+            <div>
+              <h2 id="titulo-donaciones">Tu ayuda salva vidas</h2>
+              <p>
+                Con una pequeña aportación mensual a través de Teaming nos ayudas a
+                rescatar, alimentar y cuidar a nuestros perros, sobre todo en los
+                procesos de acogida.
+              </p>
+            </div>
+            <a class="btn btn-yellow" href="https://www.teaming.net/proyectoperrosquehablan" target="_blank" rel="noopener noreferrer">Colaborar en Teaming</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- El proyecto -->
+      <section class="section" id="proyecto">
+        <div class="wrap proyecto-grid">
+          <div class="proyecto-text">
+            <h2>El proyecto</h2>
+            <p>
+              Somos una <strong>asociación de protección animal en Huelva</strong> formada
+              por voluntarios unidos por una misma causa: ayudar a los perros
+              invisibles de las perreras de Huelva.
+            </p>
+            <p>
+              Nuestro principal compromiso está en el Centro Municipal de Huelva,
+              donde realizamos labores de voluntariado para dar visibilidad a
+              perros que esperan una oportunidad. También colaboramos en rescates,
+              acogidas y con otras asociaciones para encontrarles un hogar.
+            </p>
+            <p>
+              Nos centramos especialmente en los perros invisibles: PPP, mestizos
+              y otros perros que, debido a su raza, aspecto o los prejuicios que
+              los rodean, son los más olvidados y los que menos oportunidades
+              tienen de ser adoptados.
+            </p>
+            <ul class="proyecto-points">
+              <li>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+                Visibilidad para los perros del Centro Municipal de Huelva
+              </li>
+              <li>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+                Rescates y casas de acogida
+              </li>
+              <li>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+                Colaboración con otras asociaciones y protectoras
+              </li>
+            </ul>
+          </div>
+          <figure class="proyecto-photo">
+            <img src="assets/perro-proyecto.jpg" alt="Perro negro con arnés rojo mirando hacia arriba durante un paseo" width="1100" height="1466" loading="lazy" />
+            <figcaption>Uno de los perros a los que acompañamos en sus paseos y su socialización.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Adopciones -->
+      <section class="section dogs-section" id="adopciones">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Adopciones y acogidas</h2>
+            <p>
+              Adopta amor, salva vidas. Pulsa en cada ficha y te
+              escribimos con toda la información.
+            </p>
+          </div>
+
+          <!-- Carrusel con todos los perros, accesible y sin autoavance -->
+          <div class="featured">
+            <div class="featured-head">
+              <h3 id="destacados-titulo">Conoce a los protagonistas</h3>
+              <p>En espera de una nueva familia para dar y recibir amor. Usa las flechas o desliza para pasar de un perro a otro.</p>
+            </div>
+            <div class="carousel" role="region" aria-roledescription="carrusel" aria-labelledby="destacados-titulo" tabindex="0" id="carrusel-destacados">
+              <div class="carousel-viewport">
+                <div class="carousel-track" id="carousel-track">
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 23: Nico">
+                    <div class="carousel-photo has-photo">
+                      <img class="photo-bg" src="assets/perro-nico.jpg" alt="" aria-hidden="true" width="605" height="807" loading="lazy" />
+                      <img class="photo-real" src="assets/perro-nico.jpg" alt="Nico, perro marrón y blanco con collar azul, sentado mirando a la cámara frente a una pared amarilla" width="605" height="807" loading="lazy" />
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Nico</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Nico" data-accion="adopción">Quiero adoptar a Nico</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 23: Río">
+                    <div class="carousel-photo has-photo">
+                      <img class="photo-bg" src="assets/perro-rio.jpg" alt="" aria-hidden="true" width="360" height="480" loading="lazy" />
+                      <img class="photo-real" src="assets/perro-rio.jpg" alt="Río, de pelaje negro y collar turquesa, sobre césped artificial frente a una pared amarilla, mirando a la cámara" width="360" height="480" loading="lazy" />
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Río</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-warm">En acogida</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Río" data-accion="adopción">Quiero conocer a Río</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 23: Princesa">
+                    <div class="carousel-photo has-photo">
+                      <img class="photo-bg" src="assets/perro-princesa.jpg" alt="" aria-hidden="true" width="354" height="452" loading="lazy" />
+                      <img class="photo-real" src="assets/perro-princesa.jpg" alt="Princesa, de pelaje marrón claro con una mancha blanca en el pecho y collar negro, de pie al aire libre mirando a la cámara" width="354" height="452" loading="lazy" />
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Princesa</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Tiene 5 años y tamaño mediano. Es obediente, educada y muy cariñosa, alegre y llena de amor; le encanta que la cepillen. Está en Huelva y puede viajar para encontrar su familia.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Princesa" data-accion="adopción">Quiero adoptar a Princesa</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 23: Ares">
+                    <div class="carousel-photo has-photo">
+                      <img class="photo-bg" src="assets/perro-ares.jpg" alt="" aria-hidden="true" width="354" height="458" loading="lazy" />
+                      <img class="photo-real" src="assets/perro-ares.jpg" alt="Ares, de pelaje gris y blanco con arnés rojo, mirando hacia arriba a la cámara" width="354" height="458" loading="lazy" />
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Ares</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Ares" data-accion="adopción">Quiero adoptar a Ares</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 23: Taru">
+                    <div class="carousel-photo has-photo">
+                      <img class="photo-bg" src="assets/perro-taru.jpg" alt="" aria-hidden="true" width="354" height="401" loading="lazy" />
+                      <img class="photo-real" src="assets/perro-taru.jpg" alt="Taru, de pelaje marrón y blanco, sentado sobre césped con la lengua fuera mirando a la cámara" width="354" height="401" loading="lazy" />
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Taru</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Taru" data-accion="adopción">Quiero adoptar a Taru</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="6 de 23: Turco">
+                    <div class="carousel-photo has-photo">
+                      <img class="photo-bg" src="assets/perro-turco.jpg" alt="" aria-hidden="true" width="354" height="329" loading="lazy" />
+                      <img class="photo-real" src="assets/perro-turco.jpg" alt="Turco, de pelaje atigrado marrón con el pecho blanco, de pie sobre tierra mirando a la cámara" width="354" height="329" loading="lazy" />
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Turco</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Turco" data-accion="adopción">Quiero adoptar a Turco</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="7 de 23: Urfo">
+                    <div class="carousel-photo has-photo">
+                      <img class="photo-bg" src="assets/perro-urfo.jpg" alt="" aria-hidden="true" width="311" height="334" loading="lazy" />
+                      <img class="photo-real" src="assets/perro-urfo.jpg" alt="Urfo, de pelaje atigrado marrón, de pie en un pasillo estrecho mirando a la cámara" width="311" height="334" loading="lazy" />
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Urfo</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Joven y activo (2-3 años aprox.), muy sociable con las personas y convive bien con una hembra; con machos necesita una buena presentación. Busca una familia comprometida, con tiempo para pasear, jugar y seguir enseñándole. Está en Huelva y puede viajar. Sano, esterilizado y requiere licencia PPP.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Urfo" data-accion="adopción">Quiero adoptar a Urfo</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="8 de 23: Rea">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Rea aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Rea pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Rea</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Rea" data-accion="adopción">Quiero adoptar a Rea</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="9 de 23: Camarón">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Camarón aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Camarón pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Camarón</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Cachorro atigrado de 5 meses, abandonado y en riesgo de crecer en un chenil. Es mestizo PPP y de adulto se estiman 25-35 kg. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Camarón" data-accion="adopción">Quiero adoptar a Camarón</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="10 de 23: Dora">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Dora aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Dora pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Dora</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Abuelita de 10-12 años y 7-8 kg, casi ciega tras vivir atada a una cadena. Es sociable con gatos y otros perros y necesita un entorno tranquilo. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Dora" data-accion="adopción">Quiero adoptar a Dora</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="11 de 23: Anu">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Anu aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Anu pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Anu</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Adulto grande y negro, sociable, obediente, cariñoso y noble. Lleva años esperando, en parte por ser adulto, negro y PPP. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Anu" data-accion="adopción">Quiero adoptar a Anu</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="12 de 23: Duna">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Duna aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Duna pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Duna</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Cachorra mestiza de podenco, sociable con perros y gatos. Busca una familia responsable que la acompañe mientras crece.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Duna" data-accion="adopción">Quiero adoptar a Duna</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="13 de 23: Nur">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Nur aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Nur pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Nur</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Rottweiler negra y fuego, muy cariñosa y pegada a las personas. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Nur" data-accion="adopción">Quiero adoptar a Nur</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="14 de 23: Teddy">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Teddy aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Teddy pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Teddy</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Tiene 1 año y se crió en casa con un bebé y un gato; es sociable con personas, niños, gatos y perros. El chenil lo está destruyendo. Requiere licencia PPP. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Teddy" data-accion="adopción">Quiero adoptar a Teddy</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="15 de 23: Lupe">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Lupe aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Lupe pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Lupe</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Atigrada, nacida hacia 2017. Está enferma y necesita salir cuanto antes; es cariñosa, obediente y se lleva bien con otros perros. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Lupe" data-accion="adopción">Quiero adoptar a Lupe</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="16 de 23: Asia">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Asia aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Asia pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Asia</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Grande, de 5 años, muy buena y noble; la rechazan por no ser pequeña. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Asia" data-accion="adopción">Quiero adoptar a Asia</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="17 de 23: Canela">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Canela aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Canela pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Canela</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Mediana-grande, tranquila y cariñosa. Vivió atada en un campo y fue abandonada enferma de filaria. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Canela" data-accion="adopción">Quiero adoptar a Canela</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="18 de 23: Tatto">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Tatto aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Tatto pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Tatto</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Joven, blanco y sordo de nacimiento. Es cariñoso y muy pegado a las personas; necesita una familia con experiencia o una asociación. Está en Huelva y puede viajar.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Tatto" data-accion="adopción">Quiero adoptar a Tatto</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="19 de 23: Kupra">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Kupra aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Kupra pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Kupra</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Cachorra negra con el pecho blanco, sociable con otros perros. Busca una familia.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Kupra" data-accion="adopción">Quiero adoptar a Kupra</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="20 de 23: Otero">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Otero aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Otero pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Otero</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Mestizo de labrador de 1-2 años, activo y cariñoso; le encantan los paseos y el contacto con las personas. Está en Huelva.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Otero" data-accion="adopción">Quiero adoptar a Otero</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="21 de 23: Krilin">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Krilin aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Krilin pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Krilin</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Macho</span>
+                      </div>
+                      <p class="carousel-desc">Atigrado de 5 años y 17-20 kg; lleva más de 3 años en la perrera municipal. Necesita un hogar tranquilo y sin niños. Está en Huelva.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Krilin" data-accion="adopción">Quiero adoptar a Krilin</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="22 de 23: Alaska">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Alaska aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Alaska pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Alaska</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Mestiza de podenco blanca y sorda, en adopción en Huelva.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Alaska" data-accion="adopción">Quiero adoptar a Alaska</a>
+                    </div>
+                  </article>
+                  <article class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="23 de 23: Marta">
+                    <div class="carousel-photo" role="img" aria-label="Fotografía de Marta aún no disponible">
+                      <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                      <span>Foto de Marta pendiente</span>
+                    </div>
+                    <div class="carousel-body">
+                      <span class="carousel-kicker">Busca familia</span>
+                      <h4>Marta</h4>
+                      <div class="carousel-meta">
+                        <span class="badge badge-ok">En adopción</span>
+                        <span class="dog-sex">Hembra</span>
+                      </div>
+                      <p class="carousel-desc">Mestiza de american staffordshire que entró en perrera con 6 meses y lleva años esperando su familia definitiva. Está en Huelva.</p>
+                      <a class="btn btn-primary" href="#contacto" data-perro="Marta" data-accion="adopción">Quiero adoptar a Marta</a>
+                    </div>
+                  </article>
+                </div>
+              </div>
+              <div class="carousel-bar">
+                <button class="carousel-btn" type="button" id="carousel-prev" aria-label="Perro anterior">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <button class="carousel-btn" type="button" id="carousel-next" aria-label="Perro siguiente">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+              <p class="visually-hidden" aria-live="polite" id="carousel-status"></p>
+            </div>
+          </div>
+
+          <!-- Filtros de la cuadrícula -->
+          <div class="dogs-filters" role="group" aria-label="Filtrar perros">
+            <div class="filter-group">
+              <span id="filtro-estado-label">Estado</span>
+              <div class="filter-options" role="group" aria-labelledby="filtro-estado-label" data-filter-group="estado">
+                <button class="filter-btn" type="button" data-filter-value="todos" aria-pressed="true">Todos</button>
+                <button class="filter-btn" type="button" data-filter-value="adopcion" aria-pressed="false">En adopción</button>
+                <button class="filter-btn" type="button" data-filter-value="acogida" aria-pressed="false">En acogida</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <span id="filtro-sexo-label">Sexo</span>
+              <div class="filter-options" role="group" aria-labelledby="filtro-sexo-label" data-filter-group="sexo">
+                <button class="filter-btn" type="button" data-filter-value="todos" aria-pressed="true">Todos</button>
+                <button class="filter-btn" type="button" data-filter-value="macho" aria-pressed="false">Macho</button>
+                <button class="filter-btn" type="button" data-filter-value="hembra" aria-pressed="false">Hembra</button>
+              </div>
+            </div>
+          </div>
+          <p class="dogs-count" aria-live="polite" id="dogs-count"></p>
+
+          <ul class="dogs-grid" id="dogs-grid">
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo has-photo">
+                <img class="photo-real" src="assets/perro-nico.jpg" alt="Nico, perro marrón y blanco con collar azul, sentado mirando a la cámara frente a una pared amarilla" width="605" height="807" loading="lazy" style="object-position: center 20%" />
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Nico</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Nico" data-accion="adopción">Quiero adoptar a Nico</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="acogida" data-sexo="hembra">
+              <div class="dog-photo has-photo">
+                <img class="photo-real" src="assets/perro-rio.jpg" alt="Río, de pelaje negro y collar turquesa, sobre césped artificial frente a una pared amarilla, mirando a la cámara" width="360" height="480" loading="lazy" style="object-position: center 18%" />
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Río</h3>
+                  <span class="badge badge-warm">En acogida</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Río" data-accion="adopción">Quiero conocer a Río</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo has-photo">
+                <img class="photo-real" src="assets/perro-princesa.jpg" alt="Princesa, de pelaje marrón claro con una mancha blanca en el pecho y collar negro, de pie al aire libre mirando a la cámara" width="354" height="452" loading="lazy" style="object-position: center 18%" />
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Princesa</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Tiene 5 años y tamaño mediano. Es obediente, educada y muy cariñosa, alegre y llena de amor; le encanta que la cepillen. Está en Huelva y puede viajar para encontrar su familia.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Princesa" data-accion="adopción">Quiero adoptar a Princesa</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo has-photo">
+                <img class="photo-real" src="assets/perro-ares.jpg" alt="Ares, de pelaje gris y blanco con arnés rojo, mirando hacia arriba a la cámara" width="354" height="458" loading="lazy" style="object-position: center 22%" />
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Ares</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Ares" data-accion="adopción">Quiero adoptar a Ares</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo has-photo">
+                <img class="photo-real" src="assets/perro-taru.jpg" alt="Taru, de pelaje marrón y blanco, sentado sobre césped con la lengua fuera mirando a la cámara" width="354" height="401" loading="lazy" style="object-position: center 28%" />
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Taru</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Taru" data-accion="adopción">Quiero adoptar a Taru</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo has-photo">
+                <img class="photo-real" src="assets/perro-turco.jpg" alt="Turco, de pelaje atigrado marrón con el pecho blanco, de pie sobre tierra mirando a la cámara" width="354" height="329" loading="lazy" style="object-position: 38% 38%" />
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Turco</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Turco" data-accion="adopción">Quiero adoptar a Turco</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo has-photo">
+                <img class="photo-real" src="assets/perro-urfo.jpg" alt="Urfo, de pelaje atigrado marrón, de pie en un pasillo estrecho mirando a la cámara" width="311" height="334" loading="lazy" style="object-position: center 32%" />
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Urfo</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Joven y activo (2-3 años aprox.), muy sociable con las personas y convive bien con una hembra; con machos necesita una buena presentación. Busca una familia comprometida, con tiempo para pasear, jugar y seguir enseñándole. Está en Huelva y puede viajar. Sano, esterilizado y requiere licencia PPP.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Urfo" data-accion="adopción">Quiero adoptar a Urfo</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Rea aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Rea pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Rea</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Pronto compartiremos más sobre su carácter, sus gustos y lo que necesita para encontrar un hogar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Rea" data-accion="adopción">Quiero adoptar a Rea</a>
+              </div>
+            </li>
+
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Camarón aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Camarón pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Camarón</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Cachorro atigrado de 5 meses, abandonado y en riesgo de crecer en un chenil. Es mestizo PPP y de adulto se estiman 25-35 kg. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Camarón" data-accion="adopción">Quiero adoptar a Camarón</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Dora aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Dora pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Dora</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Abuelita de 10-12 años y 7-8 kg, casi ciega tras vivir atada a una cadena. Es sociable con gatos y otros perros y necesita un entorno tranquilo. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Dora" data-accion="adopción">Quiero adoptar a Dora</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Anu aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Anu pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Anu</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Adulto grande y negro, sociable, obediente, cariñoso y noble. Lleva años esperando, en parte por ser adulto, negro y PPP. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Anu" data-accion="adopción">Quiero adoptar a Anu</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Duna aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Duna pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Duna</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Cachorra mestiza de podenco, sociable con perros y gatos. Busca una familia responsable que la acompañe mientras crece.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Duna" data-accion="adopción">Quiero adoptar a Duna</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Nur aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Nur pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Nur</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Rottweiler negra y fuego, muy cariñosa y pegada a las personas. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Nur" data-accion="adopción">Quiero adoptar a Nur</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Teddy aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Teddy pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Teddy</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Tiene 1 año y se crió en casa con un bebé y un gato; es sociable con personas, niños, gatos y perros. El chenil lo está destruyendo. Requiere licencia PPP. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Teddy" data-accion="adopción">Quiero adoptar a Teddy</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Lupe aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Lupe pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Lupe</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Atigrada, nacida hacia 2017. Está enferma y necesita salir cuanto antes; es cariñosa, obediente y se lleva bien con otros perros. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Lupe" data-accion="adopción">Quiero adoptar a Lupe</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Asia aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Asia pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Asia</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Grande, de 5 años, muy buena y noble; la rechazan por no ser pequeña. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Asia" data-accion="adopción">Quiero adoptar a Asia</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Canela aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Canela pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Canela</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Mediana-grande, tranquila y cariñosa. Vivió atada en un campo y fue abandonada enferma de filaria. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Canela" data-accion="adopción">Quiero adoptar a Canela</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Tatto aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Tatto pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Tatto</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Joven, blanco y sordo de nacimiento. Es cariñoso y muy pegado a las personas; necesita una familia con experiencia o una asociación. Está en Huelva y puede viajar.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Tatto" data-accion="adopción">Quiero adoptar a Tatto</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Kupra aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Kupra pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Kupra</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Cachorra negra con el pecho blanco, sociable con otros perros. Busca una familia.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Kupra" data-accion="adopción">Quiero adoptar a Kupra</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Otero aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Otero pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Otero</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Mestizo de labrador de 1-2 años, activo y cariñoso; le encantan los paseos y el contacto con las personas. Está en Huelva.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Otero" data-accion="adopción">Quiero adoptar a Otero</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="macho">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Krilin aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Krilin pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Krilin</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Macho</p>
+                <p class="dog-desc">Atigrado de 5 años y 17-20 kg; lleva más de 3 años en la perrera municipal. Necesita un hogar tranquilo y sin niños. Está en Huelva.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Krilin" data-accion="adopción">Quiero adoptar a Krilin</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Alaska aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Alaska pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Alaska</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Mestiza de podenco blanca y sorda, en adopción en Huelva.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Alaska" data-accion="adopción">Quiero adoptar a Alaska</a>
+              </div>
+            </li>
+
+            <li class="dog-card" data-estado="adopcion" data-sexo="hembra">
+              <div class="dog-photo" role="img" aria-label="Fotografía de Marta aún no disponible">
+                <img src="assets/mascota.png" alt="" width="900" height="932" loading="lazy" />
+                <span>Foto de Marta pendiente</span>
+              </div>
+              <div class="dog-body">
+                <div class="dog-top">
+                  <h3>Marta</h3>
+                  <span class="badge badge-ok">En adopción</span>
+                </div>
+                <p class="dog-sex">Hembra</p>
+                <p class="dog-desc">Mestiza de american staffordshire que entró en perrera con 6 meses y lleva años esperando su familia definitiva. Está en Huelva.</p>
+                <a class="btn btn-primary" href="#contacto" data-perro="Marta" data-accion="adopción">Quiero adoptar a Marta</a>
+              </div>
+            </li>
+          </ul>
+
+          <p class="dogs-empty" id="dogs-empty" hidden>No hay perros que coincidan con esos filtros ahora mismo. Prueba con otra combinación.</p>
+
+          <div class="dogs-more" id="dogs-more" hidden>
+            <button class="btn btn-outline" type="button" id="btn-ver-mas">Ver más perros</button>
+          </div>
+
+          <p class="dogs-note">
+            ¿No puedes adoptar? <a href="#contacto" data-accion="acogida">Ser casa de acogida</a>
+            también les cambia la vida mientras encuentran su hogar definitivo.
+          </p>
+        </div>
+      </section>
+
+      <!-- Voluntariado -->
+      <section class="section vol-section" id="voluntariado">
+        <div class="wrap vol-grid">
+          <figure class="vol-photo">
+            <img src="assets/voluntariado.jpg" alt="Un voluntario abrazando a un perro negro en el centro municipal" width="1100" height="1466" loading="lazy" />
+          </figure>
+          <div class="vol-text">
+            <h2>Hazte voluntario, crecemos juntos</h2>
+            <p>
+              Detrás de cada perro que espera una familia hay una historia y una
+              mirada que busca confianza. Como voluntario formas parte de su
+              camino: les ayudas a socializar, a recuperar la confianza y a
+              prepararse para encontrar un hogar.
+            </p>
+            <ul class="vol-list">
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+                <div>
+                  <h3>Paseos, juegos y confianza</h3>
+                  <p>Compartirás paseos, juegos y pequeños avances que para ellos significan mucho.</p>
+                </div>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+                <div>
+                  <h3>Sin experiencia previa</h3>
+                  <p>Los voluntarios con más experiencia te guiarán con pautas sencillas para comprender mejor a los perros.</p>
+                </div>
+              </li>
+              <li>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.6" ry="3.8"/><ellipse cx="4.6" cy="10.6" rx="1.9" ry="2.5" transform="rotate(-18 4.6 10.6)"/><ellipse cx="8.4" cy="7.4" rx="2" ry="2.7" transform="rotate(-6 8.4 7.4)"/><ellipse cx="13.4" cy="6.6" rx="2" ry="2.7" transform="rotate(8 13.4 6.6)"/><ellipse cx="17.6" cy="8.6" rx="1.9" ry="2.6" transform="rotate(20 17.6 8.6)"/></svg>
+                <div>
+                  <h3>Todos tenemos algo que aportar</h3>
+                  <p>Cada persona trae una mirada diferente; aprendemos de los animales y también unos de otros.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="vol-actions">
+              <a class="btn btn-primary" href="#contacto" data-accion="voluntariado">Quiero ser voluntario/a</a>
+              <a class="ig-link" href="https://www.instagram.com/proyectoperrosquehablan/" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+                Síguenos en Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto -->
+      <section class="section" id="contacto">
+        <div class="wrap contact-grid">
+          <div class="contact-info">
+            <h2>Estamos aquí para escucharte</h2>
+            <p>
+              ¿Quieres adoptar, acoger, colaborar o simplemente saber más sobre
+              nuestro proyecto? Escríbenos: estaremos encantadas de conocerte.
+            </p>
+            <ul class="contact-ways">
+              <li>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <div>
+                  <h3>Correo electrónico</h3>
+                  <a href="mailto:adopcionesperrosquehablan@gmail.com">adopcionesperrosquehablan@<wbr />gmail.com</a>
+                </div>
+              </li>
+              <li>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+                <div>
+                  <h3>Instagram</h3>
+                  <a href="https://www.instagram.com/proyectoperrosquehablan/" target="_blank" rel="noopener noreferrer">@proyectoperrosquehablan</a>
+                </div>
+              </li>
+              <li>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                <div>
+                  <h3>Dónde estamos</h3>
+                  <p>Huelva · Centro Municipal de Protección Animal</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="form-card">
+            <form id="formulario-contacto" action="https://formspree.io/f/xrppdooj" method="POST">
+              <div class="field">
+                <label for="nombre">Tu nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="¿Cómo te llamas?" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="email">Tu correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="asunto">Asunto</label>
+                <select id="asunto" name="asunto" required>
+                  <option value="Información general">Información general</option>
+                  <option value="Adopción">Adopción</option>
+                  <option value="Acogida">Acogida</option>
+                  <option value="Voluntariado">Voluntariado</option>
+                  <option value="Colaboración">Colaboración</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mensaje">Tu mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos cómo podemos ayudarte…" required></textarea>
+              </div>
+              <div class="privacy-box">
+                <div class="privacy-check">
+                  <input type="checkbox" id="privacidad-acepto" name="privacidad" required aria-label="He leído y acepto la política de privacidad" />
+                  <span><label for="privacidad-acepto">He leído y acepto la</label> <a href="#privacidad">política de privacidad</a>.</span>
+                </div>
+                <p>
+                  Responsable: Asociación Proyecto Perros que Hablan. Utilizaremos tus
+                  datos únicamente para atender tu consulta, solicitud de adopción,
+                  acogida o voluntariado. Puedes ejercer tus derechos escribiéndonos a
+                  <a href="mailto:adopcionesperrosquehablan@gmail.com">adopcionesperrosquehablan@<wbr />gmail.com</a>.
+                </p>
+              </div>
+              <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aviso legal y privacidad -->
+      <section class="section privacy-section" id="privacidad">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Aviso legal y política de privacidad</h2>
+            <p>Información esencial sobre la asociación y el tratamiento de los datos del formulario.</p>
+          </div>
+          <div class="privacy-grid">
+            <div>
+              <h3>Identificación</h3>
+              <p>
+                Asociación Proyecto Perros que Hablan, entidad sin ánimo de lucro
+                dedicada a la protección animal en Huelva. CIF: G26584664.
+                Correo: <a href="mailto:adopcionesperrosquehablan@gmail.com">adopcionesperrosquehablan@<wbr />gmail.com</a>.
+              </p>
+            </div>
+            <div>
+              <h3>Finalidad de los datos</h3>
+              <p>
+                Los datos facilitados a través del formulario se utilizan solo para
+                atender y responder consultas y solicitudes de adopción, acogida,
+                voluntariado e información sobre la asociación. El envío se gestiona
+                mediante Formspree y las respuestas por correo electrónico.
+              </p>
+            </div>
+            <div>
+              <h3>Tus derechos</h3>
+              <p>
+                Puedes ejercer tus derechos de acceso, rectificación, supresión,
+                oposición, limitación y portabilidad escribiendo al correo de la
+                asociación, y reclamar ante la
+                <a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>
+                si lo consideras necesario.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo-horizontal.jpg" alt="Asociación Proyecto Perros que Hablan" width="900" height="291" loading="lazy" />
+          <p>Protección de animales en Huelva. Trabajamos por los perros invisibles de las perreras: más amor, menos etiquetas.</p>
+        </div>
+        <nav aria-label="Enlaces del pie de página">
+          <h3>Explora</h3>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#proyecto">Conócenos</a></li>
+            <li><a href="#adopciones">Conoce a nuestros protagonistas</a></li>
+            <li><a href="#voluntariado">Voluntariado</a></li>
+            <li><a href="#donaciones">Colabora con nosotros</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3>Contacto</h3>
+          <ul class="footer-contact">
+            <li><a href="mailto:adopcionesperrosquehablan@gmail.com">adopcionesperrosquehablan@<wbr />gmail.com</a></li>
+            <li><a href="https://www.instagram.com/proyectoperrosquehablan/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.teaming.net/proyectoperrosquehablan" target="_blank" rel="noopener noreferrer">Teaming</a></li>
+            <li>Juntos podemos cambiar muchas vidas.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+          <p>© <span id="anio-actual">2026</span> Asociación Proyecto Perros que Hablan · Todos los derechos reservados</p>
+          <nav aria-label="Enlaces legales">
+            <a href="#privacidad">Aviso legal y privacidad</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var boton = document.querySelector(".menu-toggle");
+        var menu = document.getElementById("menu-movil");
+        var cabecera = document.querySelector(".site-header");
+
+        function menuAbierto() { return menu.classList.contains("open"); }
+        function cerrarMenu(devolverFoco) {
+          if (!menuAbierto()) return;
+          var focoDentro = menu.contains(document.activeElement);
+          menu.classList.remove("open");
+          menu.hidden = true;
+          boton.setAttribute("aria-expanded", "false");
+          boton.setAttribute("aria-label", "Abrir menú de navegación");
+          if (devolverFoco && focoDentro) boton.focus();
+        }
+        function alternarMenu() {
+          var abierto = !menuAbierto();
+          menu.classList.toggle("open", abierto);
+          menu.hidden = !abierto;
+          boton.setAttribute("aria-expanded", String(abierto));
+          boton.setAttribute("aria-label", abierto ? "Cerrar menú de navegación" : "Abrir menú de navegación");
+        }
+        boton.addEventListener("click", alternarMenu);
+        menu.querySelectorAll("a").forEach(function (enlace) {
+          enlace.addEventListener("click", function () { cerrarMenu(false); });
+        });
+        document.addEventListener("click", function (evento) {
+          if (menuAbierto() && !cabecera.contains(evento.target)) cerrarMenu(false);
+        });
+        document.addEventListener("keydown", function (evento) {
+          if (evento.key === "Escape" && menuAbierto()) {
+            cerrarMenu(true);
+            if (document.activeElement === document.body) boton.focus();
+          }
+        });
+        /* Al tabular fuera de la cabecera, el desplegable no debe quedar
+           flotando sobre el contenido que recibe el foco. */
+        cabecera.addEventListener("focusout", function (evento) {
+          if (menuAbierto() && !cabecera.contains(evento.relatedTarget)) cerrarMenu(false);
+        });
+        /* Si la ventana pasa a escritorio (girar la tableta, redimensionar),
+           el menú móvil se cierra y no reaparece al volver a estrechar. */
+        var escritorio = window.matchMedia("(min-width: 1021px)");
+        function alCambiarAncho(evento) { if (evento.matches) cerrarMenu(false); }
+        if (escritorio.addEventListener) escritorio.addEventListener("change", alCambiarAncho);
+        else if (escritorio.addListener) escritorio.addListener(alCambiarAncho);
+
+        /* CTA por perro y por tipo de consulta: preparan el formulario */
+        var asunto = document.getElementById("asunto");
+        var mensaje = document.getElementById("mensaje");
+        var textos = {
+          "adopción": "Hola, me gustaría recibir información sobre la adopción.",
+          "acogida": "Hola, me gustaría recibir información sobre cómo ser casa de acogida.",
+          "voluntariado": "Hola, me gustaría formar parte del equipo de voluntariado."
+        };
+        var mensajeAutomatico = "";
+        document.querySelectorAll("[data-accion]").forEach(function (enlace) {
+          enlace.addEventListener("click", function () {
+            var accion = enlace.getAttribute("data-accion");
+            var perro = enlace.getAttribute("data-perro");
+            asunto.value = accion === "adopción" ? "Adopción" : accion === "acogida" ? "Acogida" : "Voluntariado";
+            var texto = (accion === "adopción" && perro)
+              ? "Hola, me gustaría recibir información sobre la adopción de " + perro + "."
+              : textos[accion];
+            /* Solo se prepara el mensaje si está vacío o si contiene el
+               texto automático anterior: nunca se pisa lo que la persona
+               ya hubiera escrito. */
+            if (texto && (mensaje.value.trim() === "" || mensaje.value === mensajeAutomatico)) {
+              mensaje.value = texto;
+              mensajeAutomatico = texto;
+            }
+          });
+        });
+
+        /* ---- Carrusel con todos los perros: manual, sin autoavance ---- */
+        (function () {
+          var track = document.getElementById("carousel-track");
+          var carousel = document.getElementById("carrusel-destacados");
+          if (!track || !carousel) return;
+          var slides = Array.prototype.slice.call(track.children);
+          var counter = document.getElementById("carousel-counter");
+          var fill = document.getElementById("carousel-fill");
+          var status = document.getElementById("carousel-status");
+          var prev = document.getElementById("carousel-prev");
+          var next = document.getElementById("carousel-next");
+          var index = 0;
+          /* Bucle continuo: clones del último y el primer perro en los
+             extremos, para que al pasar de uno a otro el carrusel deslice
+             un solo paso en vez de recorrer los 23 hacia atrás. */
+          function makeClone(slide) {
+            var clone = slide.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            clone.removeAttribute("aria-label");
+            if ("inert" in clone) clone.inert = true;
+            clone.querySelectorAll("a, button").forEach(function (el) { el.tabIndex = -1; });
+            return clone;
+          }
+          track.insertBefore(makeClone(slides[slides.length - 1]), slides[0]);
+          track.appendChild(makeClone(slides[0]));
+          function render(animate) {
+            track.style.transition = animate === false ? "none" : "";
+            track.style.transform = "translateX(-" + (index + 1) * 100 + "%)";
+            if (animate === false) { void track.offsetWidth; track.style.transition = ""; }
+            slides.forEach(function (slide, i) {
+              slide.setAttribute("aria-hidden", i === index ? "false" : "true");
+              if ("inert" in slide) slide.inert = i !== index;
+              var links = slide.querySelectorAll("a, button");
+              links.forEach(function (el) { el.tabIndex = i === index ? 0 : -1; });
+            });
+            if (counter) counter.textContent = (index + 1) + " de " + slides.length;
+            if (fill) fill.style.width = ((index + 1) / slides.length * 100) + "%";
+            var current = slides[index].querySelector("h4");
+            if (status && current) {
+              status.textContent = "Perro " + (index + 1) + " de " + slides.length + ": " + current.textContent.trim();
+            }
+          }
+          var animating = false;
+          function goTo(i) {
+            if (animating) return;
+            if (i < 0 || i >= slides.length) {
+              /* Desliza hasta el clon del extremo y, al terminar la
+                 animación, salta sin transición al perro real. */
+              animating = true;
+              track.style.transform = "translateX(-" + (i + 1) * 100 + "%)";
+              index = (i + slides.length) % slides.length;
+              var done = function () {
+                track.removeEventListener("transitionend", done);
+                animating = false;
+                render(false);
+              };
+              track.addEventListener("transitionend", done);
+              setTimeout(function () { if (animating) done(); }, 600);
+              slides.forEach(function (slide, j) {
+                slide.setAttribute("aria-hidden", j === index ? "false" : "true");
+                if ("inert" in slide) slide.inert = j !== index;
+                slide.querySelectorAll("a, button").forEach(function (el) { el.tabIndex = j === index ? 0 : -1; });
+              });
+              var current = slides[index].querySelector("h4");
+              if (status && current) status.textContent = "Perro " + (index + 1) + " de " + slides.length + ": " + current.textContent.trim();
+              return;
+            }
+            index = i;
+            render();
+          }
+          prev.addEventListener("click", function () { goTo(index - 1); });
+          next.addEventListener("click", function () { goTo(index + 1); });
+          carousel.addEventListener("keydown", function (e) {
+            /* Si el foco está en el botón de un perro, las flechas no deben
+               cambiar de diapositiva y dejar el foco en un enlace oculto. */
+            if (e.target.closest && e.target.closest("a")) return;
+            if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1); }
+            if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1); }
+            if (e.key === "Home") { e.preventDefault(); goTo(0); }
+            if (e.key === "End") { e.preventDefault(); goTo(slides.length - 1); }
+          });
+          /* Deslizar en táctil, sin autoavance */
+          var startX = null;
+          var deslizo = false;
+          carousel.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; deslizo = false; }, { passive: true });
+          carousel.addEventListener("touchend", function (e) {
+            if (startX === null) return;
+            var dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 48) { deslizo = true; goTo(index + (dx < 0 ? 1 : -1)); }
+            startX = null;
+          }, { passive: true });
+          /* Tras deslizar sobre un botón, el clic que genera el navegador
+             no debe activar ese botón. */
+          carousel.addEventListener("click", function (e) {
+            if (deslizo) { e.preventDefault(); e.stopPropagation(); deslizo = false; }
+          }, true);
+          render();
+        })();
+
+        /* ---- Cuadrícula: filtros + contador + ver más (tandas de 8) ---- */
+        (function () {
+          var grid = document.getElementById("dogs-grid");
+          if (!grid) return;
+          var PAGE = 8;
+          var cards = Array.prototype.slice.call(grid.querySelectorAll(".dog-card"));
+          var countEl = document.getElementById("dogs-count");
+          var emptyEl = document.getElementById("dogs-empty");
+          var moreWrap = document.getElementById("dogs-more");
+          var moreBtn = document.getElementById("btn-ver-mas");
+          var filters = { estado: "todos", sexo: "todos" };
+          var shown = PAGE;
+
+          function matches(card) {
+            var okEstado = filters.estado === "todos" || card.getAttribute("data-estado") === filters.estado;
+            var okSexo = filters.sexo === "todos" || card.getAttribute("data-sexo") === filters.sexo;
+            return okEstado && okSexo;
+          }
+          function apply(resetShown) {
+            if (resetShown) shown = PAGE;
+            var filtered = cards.filter(matches);
+            cards.forEach(function (card) { card.hidden = true; });
+            filtered.slice(0, shown).forEach(function (card) { card.hidden = false; });
+            var visible = Math.min(shown, filtered.length);
+            if (countEl) {
+              countEl.textContent = filtered.length === 0
+                ? "Sin resultados para estos filtros."
+                : "Mostrando " + visible + " de " + filtered.length + (filtered.length === 1 ? " perro" : " perros");
+            }
+            if (emptyEl) emptyEl.hidden = filtered.length !== 0;
+            /* El botón solo aparece si quedan más por mostrar (>8 en total) */
+            if (moreWrap) moreWrap.hidden = !(filtered.length > shown);
+          }
+          document.querySelectorAll("[data-filter-group]").forEach(function (group) {
+            var key = group.getAttribute("data-filter-group");
+            group.querySelectorAll(".filter-btn").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                group.querySelectorAll(".filter-btn").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+                btn.setAttribute("aria-pressed", "true");
+                filters[key] = btn.getAttribute("data-filter-value");
+                apply(true);
+              });
+            });
+          });
+          if (moreBtn) {
+            moreBtn.addEventListener("click", function () {
+              shown += PAGE;
+              apply(false);
+              /* Si ya no quedan más, el botón desaparece: el foco pasa al
+                 contador en vez de perderse. */
+              if (moreWrap.hidden && countEl) {
+                countEl.setAttribute("tabindex", "-1");
+                countEl.focus({ preventScroll: true });
+              }
+            });
+          }
+          apply(true);
+        })();
+
+        document.getElementById("anio-actual").textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>
